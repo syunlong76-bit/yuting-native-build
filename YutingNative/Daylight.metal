@@ -12,7 +12,7 @@ void daylight(realitykit::surface_parameters params) {
     albedo *= params.textures().base_color().sample(cloth, float2(uv.x,1.0-uv.y)).rgb;
     float2 st = float2((-p.z-.063*p.x+.5)/7.,(p.y-.44*p.x+2.2)/5.);
     half sun = params.textures().custom().sample(fixedSun, st).r;
-    half rough = params.material_constants().roughness();
+    half rough = half(params.material_constants().roughness_scale());
     if (control.w < 0.0) {
         float r = length(uv-.5);
         float bands = sin(12600.*r)*(1.-smoothstep(.0001,.0006,fwidth(r)));
@@ -23,7 +23,7 @@ void daylight(realitykit::surface_parameters params) {
     half3 base = albedo * mix(sky,1.08h,open);
     params.surface().set_base_color(base);
     params.surface().set_emissive_color(albedo * (sun * half3(1.12h,.85h,.54h) + open*.25h));
-    params.surface().set_metallic(params.material_constants().metallic());
+    params.surface().set_metallic(half(params.material_constants().metallic_scale()));
     params.surface().set_roughness(rough);
     params.surface().set_opacity(half(abs(control.w)));
 }
