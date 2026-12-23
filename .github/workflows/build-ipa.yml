@@ -1,0 +1,59 @@
+name: build-unsigned-ipa
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 16.4
+        run: |
+          ls /Applications | grep -i xcode || true
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+      - name: Decrypt assets
+        env:
+          ASSET_KEY: ${{ secrets.ASSET_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in assets.enc -out /tmp/media.tar.gz -pass pass:"$ASSET_KEY"
+          tar xzf /tmp/media.tar.gz -C YutingNative
+          ls -la YutingNative/Media
+      - name: Build unsigned arm64
+        run: |
+          xcodebuild -project YutingNative/Yuting.xcodeproj -scheme Yuting \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath /tmp/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Package and verify IPA
+        run: |
+          APP=$(find /tmp/dd -name 'Yuting.app' -path '*Release-iphoneos*' | head -1)
+          echo "APP=$APP"
+          test -n "$APP"
+          file "$APP/Yuting"
+          lipo -archs "$APP/Yuting"
+          codesign -dv "$APP" 2>&1 || echo "unsigned as expected"
+          ls -la "$APP" "$APP/Media"
+          mkdir -p /tmp/pkg/Payload
+          cp -R "$APP" /tmp/pkg/Payload/
+          cd /tmp/pkg && zip -qr /tmp/Yuting-unsigned.ipa Payload
+          ls -la /tmp/Yuting-unsigned.ipa
+          shasum -a 256 /tmp/Yuting-unsigned.ipa
+      - name: Encrypt IPA artifact
+        env:
+          IPA_PASSWORD: ${{ secrets.IPA_PASSWORD }}
+        run: |
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 \
+            -in /tmp/Yuting-unsigned.ipa -out Yuting-unsigned.ipa.enc \
+            -pass pass:"$IPA_PASSWORD"
+          shasum -a 256 Yuting-unsigned.ipa.enc > Yuting-unsigned.ipa.enc.sha256
+          ls -la Yuting-unsigned.ipa.enc*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yuting-unsigned-ipa-enc
+          path: |
+            Yuting-unsigned.ipa.enc
+            Yuting-unsigned.ipa.enc.sha256
+          retention-days: 7

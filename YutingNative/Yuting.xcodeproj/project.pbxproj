@@ -1,0 +1,29 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  ABABABABABABABABABABAB01 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; TargetAttributes = {ABABABABABABABABABABAB02 = {CreatedOnToolsVersion = 16.0; ProvisioningStyle = Automatic;};};}; buildConfigurationList = ABABABABABABABABABABAB03; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base,); mainGroup = ABABABABABABABABABABAB04; productRefGroup = ABABABABABABABABABABAB05; projectDirPath = ""; projectRoot = ""; targets = (ABABABABABABABABABABAB02,); };
+  ABABABABABABABABABABAB02 = {isa = PBXNativeTarget; buildConfigurationList = ABABABABABABABABABABAB06; buildPhases = (ABABABABABABABABABABAB07,ABABABABABABABABABABAB08,ABABABABABABABABABABAB09,); buildRules = (); dependencies = (); name = Yuting; productName = Yuting; productReference = ABABABABABABABABABABAB10; productType = "com.apple.product-type.application"; };
+  ABABABABABABABABABABAB03 = {isa = XCConfigurationList; buildConfigurations = (ABABABABABABABABABABAB11,ABABABABABABABABABABAB12,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  ABABABABABABABABABABAB04 = {isa = PBXGroup; children = (ABABABABABABABABABABAB13,ABABABABABABABABABABAB14,ABABABABABABABABABABAB15,ABABABABABABABABABABAB05,); sourceTree = "<group>"; };
+  ABABABABABABABABABABAB05 = {isa = PBXGroup; children = (ABABABABABABABABABABAB10,); name = Products; sourceTree = "<group>"; };
+  ABABABABABABABABABABAB06 = {isa = XCConfigurationList; buildConfigurations = (ABABABABABABABABABABAB16,ABABABABABABABABABABAB17,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  ABABABABABABABABABABAB07 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (ABABABABABABABABABABAB18,ABABABABABABABABABABAB19,); runOnlyForDeploymentPostprocessing = 0; };
+  ABABABABABABABABABABAB08 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  ABABABABABABABABABABAB09 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (ABABABABABABABABABABAB20,); runOnlyForDeploymentPostprocessing = 0; };
+  ABABABABABABABABABABAB10 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yuting.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  ABABABABABABABABABABAB13 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Room.swift; sourceTree = "<group>"; };
+  ABABABABABABABABABABAB14 = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Daylight.metal; sourceTree = "<group>"; };
+  ABABABABABABABABABABAB15 = {isa = PBXFileReference; lastKnownFileType = folder; path = Media; sourceTree = "<group>"; };
+  ABABABABABABABABABABAB18 = {isa = PBXBuildFile; fileRef = ABABABABABABABABABABAB13; };
+  ABABABABABABABABABABAB19 = {isa = PBXBuildFile; fileRef = ABABABABABABABABABABAB14; };
+  ABABABABABABABABABABAB20 = {isa = PBXBuildFile; fileRef = ABABABABABABABABABABAB15; };
+  ABABABABABABABABABABAB11 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; MTL_FAST_MATH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug; };
+  ABABABABABABABABABABAB12 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; MTL_FAST_MATH = YES; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O";}; name = Release; };
+  ABABABABABABABABABABAB16 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; MTL_FAST_MATH = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "雨庭唱片房"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; PRODUCT_NAME = Yuting; PRODUCT_BUNDLE_IDENTIFIER = studio.yuting.R16cListeningTrial; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO;}; name = Debug; };
+  ABABABABABABABABABABAB17 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; MTL_FAST_MATH = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "雨庭唱片房"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; PRODUCT_NAME = Yuting; PRODUCT_BUNDLE_IDENTIFIER = studio.yuting.R16cListeningTrial; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO;}; name = Release; };
+ };
+ rootObject = ABABABABABABABABABABAB01;
+}
